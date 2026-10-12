@@ -440,7 +440,11 @@ Auto_maxent<-function(
                                threshold_seq = seq(0.01,0.99,by=0.01))  
     
     if(return.all == TRUE){
+      if(is.null(y.acc)){ # Check if y.acc as returned a value
+      mod_performance[[w]] <- NA        
+              }else{  
       mod_performance[[w]] <- y.acc}
+            }
       names(mod_performance)[w] <- ifelse(is.null(name.mod),paste0("mod.",w),paste0(name.mod,"_",w))
     # Save the model performance details
     
